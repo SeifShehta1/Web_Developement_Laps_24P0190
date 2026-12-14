@@ -57,32 +57,6 @@ function renderTodos() {
         span.className = 'text';
         span.textContent = todo.text;
 
-        span.addEventListener('dblclick', () => {
-            const inputEdit = document.createElement('input');
-            inputEdit.type = 'text';
-            inputEdit.value = todo.text;
-            inputEdit.className = 'edit-input';
-            
-            li.replaceChild(inputEdit, span);
-            inputEdit.focus();
-
-            inputEdit.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    if (inputEdit.value.trim() !== '') {
-                        todo.text = inputEdit.value.trim();
-                    }
-                    renderTodos();
-                }
-            });
-
-            inputEdit.addEventListener('blur', () => {
-                if (inputEdit.value.trim() !== '') {
-                    todo.text = inputEdit.value.trim();
-                }
-                renderTodos();
-            });
-        });
-
         leftDiv.appendChild(checkbox);
         leftDiv.appendChild(span);
 
